@@ -6,5 +6,21 @@
   </head>
   <body>
     <h1>StegWeb</h1>
+    <section id="encode">
+      <h2>Send your message in your preferred PNG</h2>
+      <label for="encode-pic">Upload the picture: </label>
+      <input type="file" id="encode-pic" name="encode-pic" accept="image/png" />
+      <label for="msg">Enter the text: </label>
+      <input type="text" id="msg" name="msg" required />
+      <button id="encode-btn">Encode</button>
+    </section>
+    <section id="decode">
+      <h2>Get your message from your encrypted PNG</h2>
+      <label for="decode-pic">Upload the picture: </label>
+      <input type="file" id="decode-pic" name="decode-pic" accept="image/png" />
+      <button id="decode-btn">Decode</button>
+    </section>
+
+    <script src="script.js"></script>
   </body>
 </html>
