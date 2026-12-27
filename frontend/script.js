@@ -2,17 +2,49 @@
 const encode_btn = document.getElementById('encode-btn');
 
 encode_btn.addEventListener('click', () => {
-    console.log('Text is being embedded in the image!!');
-});
-
-// retrieving the file 
-const encode_pic = document.getElementById('encode_pic');
-
-encode_pic.addEventListener('change', (event) => {
-    const pic = event.target.files[0];
-
-    if (pic) { 
-        console.log("File received of size: ", file.size);
+    
+    // retrieving the file 
+    const encode_pic = document.getElementById('encode-pic').files[0];
+    
+    if (!encode_pic) { 
+        // throw error
+        console.log("Invalid image!");
+        return;
     }
+
+    // retrieving the message
+    const msg = document.getElementById('msg').value;
+
+    if (msg.trim().length == 0) {
+        // throw error
+        console.log("Enter a message first :)");
+        return;
+    }
+    
+    console.log(encode_pic.size);
+    console.log(msg);
+    
+    console.log('Text is being sent for embedding in the image!!');
+
+    const formData = new FormData();
+    formData.append('image', encode_pic);
+    formData.append('message', msg);
+
+    fetch('http://127.0.0.1:8080/encode', {
+        method: 'POST',
+        body: formData
+    }).then(response => response.blob())
+    .then(imageBlob => {
+        const url = URL.createObjectURL(imageBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'encoded.png';
+        a.click();
+        URL.revokeObjectURL(url);
+    }).catch(error =>{
+        console.log(error);
+    });
 });
+
+
 
