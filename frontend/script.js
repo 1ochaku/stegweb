@@ -1,5 +1,6 @@
-// adding an event listener on the encoding button
+// adding an event listener on the encoding and decoding buttons
 const encode_btn = document.getElementById('encode-btn');
+const decode_btn = document.getElementById('decode-btn');
 
 encode_btn.addEventListener('click', () => {
     
@@ -47,4 +48,28 @@ encode_btn.addEventListener('click', () => {
 });
 
 
+decode_btn.addEventListener('click', () => {
+    // retrieving the file
+    const decode_pic = document.getElementById('decode_pic').files[0];
 
+    if(!decode_pic) {
+        // throw error
+        console.log("Invalid image!");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('image', decode_pic);
+
+    fetch('https://127.0.0.1:8080/decode', {
+        method: 'POST',
+        body: formData
+    }).then(response => response.json())
+    .then(data => {
+        const decoded_msg = data.message;
+        const resultDiv = document.getElementById('decode-result');
+        resultDiv.textContent = `Decoded message: ${decoded_msg}`;
+    }).catch(error => {
+        console.log(error);
+    });
+});
